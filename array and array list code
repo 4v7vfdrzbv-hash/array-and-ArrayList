@@ -1,0 +1,79 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class DifferenceArraysArrayLists {
+
+    public static void main(String[] args) {
+
+        // =========================
+        // ARRAYS (fixed size)
+        // =========================
+
+        // Array has a fixed size once created.
+        int[] scoresArray = new int[3];
+        scoresArray[0] = 85;
+        scoresArray[1] = 90;
+        scoresArray[2] = 78;
+
+        // Arrays use .length (NOT .size()).
+        System.out.println("Array length: " + scoresArray.length);
+
+        // You can directly access and change values using an index.
+        scoresArray[1] = 95;
+
+        // Printing an array nicely often needs Arrays.toString()
+        System.out.println("Array contents: " + Arrays.toString(scoresArray));
+
+        // If you try to access an index that doesn't exist, you get an error.
+        // Example (DON'T RUN): scoresArray[3] = 100;  // ArrayIndexOutOfBoundsException
+
+
+        // =========================
+        // ARRAYLIST (resizable)
+        // =========================
+
+        // ArrayList can grow and shrink while the program runs.
+        ArrayList<Integer> scoresList = new ArrayList<>();
+
+        // ArrayList uses add() to insert items.
+        scoresList.add(85);
+        scoresList.add(90);
+        scoresList.add(78);
+
+        // ArrayList uses .size() (NOT .length).
+        System.out.println("\nArrayList size: " + scoresList.size());
+
+        // You use get(index) to read values and set(index, value) to update values.
+        scoresList.set(1, 95);
+
+        // Printing an ArrayList is easy; it prints nicely by default.
+        System.out.println("ArrayList contents: " + scoresList);
+
+        // Removing is built-in for ArrayList.
+        // Arrays can't "remove" elements without creating a new array.
+        scoresList.remove(2); // removes the element at index 2
+        System.out.println("ArrayList after remove: " + scoresList);
+
+
+        // =========================
+        // KEY DIFFERENCES DEMO
+        // =========================
+
+        // 1) Fixed size vs dynamic size
+        // Array: fixed size (can't grow without making a new array)
+        // ArrayList: dynamic (can add/remove anytime)
+
+        // 2) Primitive types
+        // Array can store primitives like int, double, char, etc.
+        // ArrayList cannot store primitives directly; it stores objects.
+        // That’s why we used Integer instead of int (autoboxing helps).
+
+        // 3) Syntax differences
+        // Array uses: arr[i]
+        // ArrayList uses: list.get(i) and list.set(i, value)
+
+        // 4) Use cases
+        // Arrays are great when size is known and performance is important.
+        // ArrayLists are great when you need flexible resizing and built-in methods.
+    }
+}
